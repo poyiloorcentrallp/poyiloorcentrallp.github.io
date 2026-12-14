@@ -339,6 +339,13 @@ body{
  padding-bottom:95px;
 }
 
+/* Official centenary branding */
+.header-centenary{display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-inline:auto;text-decoration:none}
+.header-centenary img{display:block;width:clamp(76px,8vw,112px);height:auto;max-height:65px;object-fit:contain}
+#centenaryMark.centenary-premium{display:flex;align-items:center;justify-content:center;min-width:0;padding:clamp(12px,2.5vw,26px);border:2px solid transparent;border-radius:30px;background:linear-gradient(145deg,#fff,#fffdf5) padding-box,linear-gradient(135deg,#9c6b24,#fff0b4 32%,#c69a42 65%,#f9e4a2) border-box;box-shadow:0 18px 45px #0004,0 0 0 5px #d8b66b20;overflow:hidden}
+#centenaryMark img{display:block;width:100%;max-width:540px;height:auto;object-fit:contain;border-radius:16px}
+@media(min-width:1001px) and (max-width:1350px){.nav{gap:10px}.header-centenary img{width:76px}.nav nav{gap:9px}.nav .brand{font-size:12px}}
+@media(max-width:600px){.nav{gap:8px}.nav .brand{flex:1;min-width:0;gap:7px}.nav .brand div{min-width:0}.nav .brand b{font-size:10px}.nav .brand small{font-size:9px}.header-centenary img{width:68px;max-height:48px}.nav #menu{flex-shrink:0;padding:8px 10px;font-size:12px}#centenaryMark.centenary-premium{border-radius:24px}}
 </style>
 <style>
 .cm2-launch{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin-top:18px;padding:24px 12px;border:1px solid #3f8b70;border-radius:20px;background:radial-gradient(ellipse at 85% 0%,#245e4b,#071d18 70%);text-align:center;color:#fff;animation:cm2glow 3s infinite alternate;cursor:default}
@@ -370,6 +377,7 @@ body{
    </div>
   </a>
 
+  <a class="header-centenary" href="#centenary" aria-label="Explore our centenary 1928–2028"><img src="centenary-logo.png" alt="Centenary 1928–2028"></a>
   <button id="menu" aria-expanded="false" aria-controls="nav">
    ☰ Menu
   </button>
@@ -599,7 +607,7 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
 
  <div class="wrap split">
 
-  <div id="centenaryMark" style="display:flex;align-items:center;justify-content:center;min-width:0;padding:18px;background:#fff;border-radius:18px"><img src="centenary-logo.png" alt="Official Poyiloor Central LP School Centenary logo 1928–2028" style="display:block;width:100%;max-width:540px;height:auto;object-fit:contain"></div>
+  <div id="centenaryMark" class="centenary-premium"><img src="centenary-logo.png" alt="Official Poyiloor Central LP School Centenary logo 1928–2028"></div>
 
   <div>
 
