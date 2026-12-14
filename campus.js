@@ -91,12 +91,12 @@ const staff = [
     "className": "Grade 1"
   },
   {
-    "name": "Shimji",
+    "name": "Shimji N K",
     "role": "Class Teacher",
     "className": "Grade 2"
   },
   {
-    "name": "Jeeja P",
+    "name": "Jija P",
     "role": "Class Teacher",
     "className": "Grade 3"
   },
@@ -116,7 +116,7 @@ const staff = [
     "className": "Arabic"
   },
   {
-    "name": "Sheena",
+    "name": "Sheena P C",
     "role": "Subject Teacher",
     "className": "IT"
   }
