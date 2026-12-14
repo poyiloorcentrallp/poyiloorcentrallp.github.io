@@ -74,12 +74,60 @@ $('whatsapp').href =
 
 /* STAFF DIRECTORY */
 
-const staff = [];
+const staff = [
+  {
+    "name": "Sheeja",
+    "role": "Class Teacher",
+    "className": "LKG"
+  },
+  {
+    "name": "Hasna",
+    "role": "Class Teacher",
+    "className": "UKG"
+  },
+  {
+    "name": "Safraja M",
+    "role": "Class Teacher",
+    "className": "Grade 1"
+  },
+  {
+    "name": "Shimji",
+    "role": "Class Teacher",
+    "className": "Grade 2"
+  },
+  {
+    "name": "Jeeja P",
+    "role": "Class Teacher",
+    "className": "Grade 3"
+  },
+  {
+    "name": "Saad Noushad VK K",
+    "role": "Class Teacher",
+    "className": "Grade 4"
+  },
+  {
+    "name": "M K Rajan",
+    "role": "Class Teacher",
+    "className": "Grade 5"
+  },
+  {
+    "name": "Nizar P K",
+    "role": "Subject Teacher",
+    "className": "Arabic"
+  },
+  {
+    "name": "Sheena",
+    "role": "Subject Teacher",
+    "className": "IT"
+  }
+];
 
 staff.forEach(s => {
 
   const a = document.createElement('article');
 
+  a.style.cssText='border-top:3px solid #c6a15b;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px';
+  if (!s.photo) { const avatar=document.createElement('div'); avatar.textContent=s.name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase(); avatar.setAttribute('aria-hidden','true'); avatar.style.cssText='width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#e7f1eb;color:#174f43;font-size:23px;font-weight:800;border:1px solid #c6a15b;margin-bottom:8px';a.append(avatar); }
   if (s.photo) {
 
     const img = document.createElement('img');
