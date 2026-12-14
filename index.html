@@ -9,6 +9,29 @@
 <link rel="stylesheet" href="campus.css">
 
 <style>
+/* Campus welcome and staff preview */
+.campus-hero .campus-welcome{position:relative;z-index:1}
+.campus-hero .campus-photo img{display:block;aspect-ratio:auto}
+.staff-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;border:1px solid #dce8e0;border-radius:24px;background:white}
+.staff-preview img{display:block;width:100%;height:auto}
+.staff-preview-copy{padding:clamp(20px,4vw,48px)}
+.staff-preview-copy h3{margin:0}
+@media(min-width:901px){
+ .campus-hero{position:relative;isolation:isolate;min-height:clamp(510px,44vw,660px);display:grid;align-items:center;padding:76px 0}
+ .campus-hero .split{display:block}
+ .campus-welcome{max-width:510px}
+ .campus-hero .campus-photo{position:absolute;inset:0;z-index:0}
+ .campus-hero .campus-photo img{height:100%;object-fit:cover;object-position:center;border:0;border-radius:0;box-shadow:none}
+ .campus-hero .campus-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09251f 0%,#09251fe8 25%,#09251fa6 46%,#09251f10 70%,transparent 100%)}
+ .campus-hero figcaption{left:auto;right:4%;bottom:36px;z-index:1}
+}
+@media(max-width:900px){
+ .campus-hero .split{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .staff-preview{grid-template-columns:1fr}
+}
+
 
 /* CENTRAL BUDDY DESIGN */
 
@@ -408,9 +431,9 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
 
 <!-- HERO SECTION -->
 
-<section class="hero">
+<section class="hero campus-hero">
  <div class="wrap split">
-  <div>
+  <div class="campus-welcome">
    <p class="eyebrow">
     A LEGACY OF LEARNING · SINCE 1928
    </p>
@@ -434,8 +457,8 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
    </a>
   </div>
 
-  <figure>
-   <img src="https://vcreations503-maker.github.io/Poyiloor-central-lp/school-front.jpg" alt="School building">
+  <figure class="campus-photo">
+   <img fetchpriority="high" src="https://vcreations503-maker.github.io/Poyiloor-central-lp/school-front.jpg" alt="School building">
    <figcaption>Our campus · Poyiloor</figcaption>
   </figure>
  </div>
@@ -734,7 +757,15 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
 
  <h2>Meet our teachers</h2>
 
- <div class="grid three" id="staffList" hidden style="display:none"></div><div style="padding:32px;border:1px solid #c5a052;border-radius:24px;background:linear-gradient(135deg,#174f43,#286b59);color:white;text-align:center"><h3 style="color:white">Dedicated educators. Inspired young minds.</h3><p>Meet our Headmaster and teaching team.</p><a class="button" style="display:inline-block;background:#e5c57d;color:#173e35;padding:12px 24px;border-radius:30px" href="staff.html">Meet Our Team →</a></div>
+ <div class="grid three" id="staffList" hidden style="display:none"></div>
+ <div class="staff-preview">
+  <img src="IMG_7502.jpeg" alt="Poyiloor Central LP School staff at Merit Day" loading="lazy" decoding="async">
+  <div class="staff-preview-copy">
+   <h3>School leadership and faculty</h3>
+   <p>Meet our Headmaster and teaching team, and see photos from school events and staff outings.</p>
+   <a class="button" href="staff.html">Meet Our Team →</a>
+  </div>
+ </div>
 
  <p class="muted" id="staffNote">
   
