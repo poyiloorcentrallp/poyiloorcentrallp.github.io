@@ -279,81 +279,220 @@ setInterval(welcome, 60000);
 
 /* SCHOOL PHOTO GALLERY */
 
-const albums = {
-
-  arts: [
-    'arts-fest-01.jpg.PNG',
-    'arts-fest-02.PNG',
-    'arts-fest-03.PNG',
-    'arts-fest-04.PNG'
+const schoolFolders = [
+  [
+    "Sports",
+    [
+      "sports-01.jpg",
+      "sports-02.jpg"
+    ]
   ],
-
-  campus: [
-    'school-front.jpg'
+  [
+    "Annual Day",
+    [
+      "annual-day-01.jpg",
+      "annual-day-02.jpg"
+    ]
+  ],
+  [
+    "KG Graduation",
+    [
+      "graduation-01.jpg",
+      "graduation-02.jpg"
+    ]
+  ],
+  [
+    "Admission Day",
+    [
+      "admission-day-01.jpg",
+      "admission-day-02.jpg"
+    ]
+  ],
+  [
+    "Iftar",
+    [
+      "iftar.jpg"
+    ]
+  ],
+  [
+    "Arabic Language Day",
+    [
+      "arabic-day-01.jpg",
+      "arabic-day-02.jpg"
+    ]
+  ],
+  [
+    "Food Festival",
+    [
+      "food-fest-01.jpg",
+      "food-fest-02.jpg",
+      "food-fest-03.jpg"
+    ]
+  ],
+  [
+    "School Tour",
+    [
+      "school-tour.jpg"
+    ]
+  ],
+  [
+    "MERITE 2026",
+    [
+      "merite-01.jpg",
+      "merite-02.jpg"
+    ]
+  ],
+  [
+    "Achievements",
+    [
+      "diary-achievement.jpg",
+      "quiz-winners.jpg"
+    ]
+  ],
+  [
+    "KG Gala",
+    [
+      "kg-gala.jpg"
+    ]
+  ],
+  [
+    "Campus",
+    [
+      "campus.jpg",
+      "school-front.jpg"
+    ]
+  ],
+  [
+    "Arts Festival",
+    [
+      "arts-fest-01.jpg.PNG",
+      "arts-fest-02.PNG",
+      "arts-fest-03.PNG",
+      "arts-fest-04.PNG"
+    ]
+  ],
+  [
+    "MERITE Full Album",
+    [
+      "merite-2026/Cover.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%202.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%203.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%204.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%205.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%206.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%207.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%208.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%209.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2010.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2011.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2012.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2013.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2014.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2015.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2017.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2018.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2019.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2020.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2021.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2022.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2023.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2024.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2025.jpg",
+      "merite-2026/MERITE%202026%20(Instagram%20Post%20(45))%20-%2026.jpg",
+      "merite-2026/Photo-1.jpg"
+    ]
   ]
+];
+const photoBase = "https://vcreations503-maker.github.io/Poyiloor-central-lp/";
+const viewer = $('viewer');
+const viewerImage = $('viewerImage');
+const photoNumber = $('photoNumber');
+const downloadPhoto = $('downloadPhoto');
+const downloadStatus = $('downloadStatus');
+let activePhotos = [];
+let photoIndex = 0;
+let touchStart;
 
+function openSchoolFolder(index) {
+  const [title, photos] = schoolFolders[index];
+  activePhotos = photos;
+  $('albumTitle').textContent = title;
+  photoNumber.replaceChildren(...photos.map((_, i) => new Option(i + 1, i)));
+  $('photoPicker').hidden = photos.length === 1;
+  $('previousPhoto').hidden = photos.length === 1;
+  $('nextPhoto').hidden = photos.length === 1;
+  showPhoto(0);
+  if (!viewer.open) viewer.showModal();
+}
+
+function showPhoto(index) {
+  photoIndex = (index + activePhotos.length) % activePhotos.length;
+  viewerImage.hidden = false;
+  $('photoError').hidden = true;
+  viewerImage.alt = $('albumTitle').textContent + ', photo ' + (photoIndex + 1);
+  viewerImage.src = photoBase + activePhotos[photoIndex];
+  photoNumber.value = photoIndex;
+  $('counter').textContent = (photoIndex + 1) + ' / ' + activePhotos.length;
+  downloadStatus.hidden = true;
+}
+
+$('closeViewer').onclick = () => viewer.close();
+$('previousPhoto').onclick = () => showPhoto(photoIndex - 1);
+$('nextPhoto').onclick = () => showPhoto(photoIndex + 1);
+photoNumber.onchange = () => showPhoto(Number(photoNumber.value));
+viewerImage.onerror = () => {
+  viewerImage.hidden = true;
+  $('photoError').hidden = false;
 };
 
-const viewer = $('viewer');
+downloadPhoto.onclick = async () => {
+  const url = viewerImage.src;
+  downloadPhoto.disabled = true;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Photo download failed');
+    const blobUrl = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = decodeURIComponent(new URL(url).pathname.split('/').pop());
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+  } catch {
+    downloadStatus.textContent = 'Download unavailable. Please try again.';
+    downloadStatus.hidden = false;
+  } finally {
+    downloadPhoto.disabled = false;
+  }
+};
 
-let active = [];
-let pos = 0;
-let start = 0;
-
-function openAlbum(k) {
-
-  active = albums[k];
-  pos = 0;
-
-  $('albumTitle').textContent =
-    k === 'arts' ? 'Arts Festival' : 'Our Campus';
-
-  viewer.showModal();
-
-  showPhoto();
-
-}
-
-function showPhoto() {
-
-  $('viewerImage').src = active[pos];
-
-  $('counter').textContent =
-    (pos + 1) + ' / ' + active.length;
-
-}
-
-function changePhoto(n) {
-
-  pos = (pos + n + active.length) % active.length;
-
-  showPhoto();
-
-}
-
-viewer.addEventListener('keydown', e => {
-
-  if (e.key === 'ArrowLeft') changePhoto(-1);
-
-  if (e.key === 'ArrowRight') changePhoto(1);
-
+viewer.addEventListener('keydown', event => {
+  if (event.target === photoNumber || activePhotos.length < 2) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  }
 });
 
-viewer.addEventListener('touchstart', e => {
-
-  start = e.changedTouches[0].clientX;
-
+viewerImage.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
 
-viewer.addEventListener('touchend', e => {
-
-  let d = e.changedTouches[0].clientX - start;
-
-  if (Math.abs(d) > 50) {
-    changePhoto(d < 0 ? 1 : -1);
+viewerImage.addEventListener('touchend', event => {
+  if (!touchStart || event.touches.length || activePhotos.length < 2) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - touchStart.clientX;
+  const dy = end.clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+    showPhoto(photoIndex + (dx < 0 ? 1 : -1));
   }
-
 }, { passive: true });
+
+if (new URLSearchParams(location.search).get('album') === 'merite-2026') {
+  openSchoolFolder(schoolFolders.length - 1);
+}
 
 /* YOUTUBE VIDEO GALLERY */
 
