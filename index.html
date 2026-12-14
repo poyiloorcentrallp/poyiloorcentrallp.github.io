@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POYILOOR CENTRAL LP SCHOOL | Digital Campus</title>
+<meta name="description" content="Poyiloor Central LP School, Kannur. Established 1928. Classes 1 to 5.">
+<link rel="stylesheet" href="campus.css">
+
+<style>
+
+/* CENTRAL BUDDY DESIGN */
+
+.cb-section{
+ padding:25px 0;
+}
+
+.cb-card{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:30px;
+ padding:40px;
+ border-radius:30px;
+ background:linear-gradient(125deg,#092e24,#17634c,#299b80);
+ color:#fff;
+ box-shadow:0 18px 45px rgba(13,65,46,.19);
+ border:1px solid rgba(255,255,255,.25);
+}
+
+.cb-card:before{
+ content:"";
+ position:absolute;
+ width:340px;
+ height:340px;
+ right:-70px;
+ top:-130px;
+ border-radius:50%;
+ background:rgba(255,255,255,.08);
+ z-index:-1;
+}
+
+.cb-card:after{
+ content:"";
+ position:absolute;
+ width:200px;
+ height:200px;
+ left:35%;
+ bottom:-150px;
+ border-radius:50%;
+ background:#e8c16c;
+ filter:blur(85px);
+ opacity:.35;
+ z-index:-1;
+}
+
+.cb-content{
+ flex:1;
+ min-width:0;
+}
+
+.cb-new{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:7px 13px;
+ border:1px solid rgba(255,255,255,.3);
+ border-radius:30px;
+ background:rgba(255,255,255,.1);
+ color:#ffe0a0;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.7px;
+}
+
+.cb-dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#e8c16c;
+}
+
+.cb-card h2{
+ font-size:clamp(32px,5vw,55px);
+ line-height:1.1;
+ margin:16px 0 8px;
+ color:#fff;
+ letter-spacing:-1.5px;
+}
+
+.cb-subtitle{
+ color:#ffe0a0!important;
+ font-size:17px;
+ font-weight:600;
+ margin:0 0 12px;
+}
+
+.cb-description{
+ color:#e1eee7!important;
+ max-width:510px;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.cb-features{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin:18px 0 23px;
+}
+
+.cb-features span{
+ padding:7px 12px;
+ border-radius:30px;
+ background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.15);
+ color:#fff;
+ font-size:11px;
+}
+
+.cb-launch{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ padding:15px 27px;
+ border-radius:18px;
+ background:linear-gradient(145deg,#fff1c9,#e6bc60);
+ color:#173a2b!important;
+ text-decoration:none;
+ font-size:15px;
+ font-weight:800;
+ border:1px solid rgba(255,255,255,.65);
+ box-shadow:0 6px 0 #aa843b,
+ 0 12px 25px rgba(0,0,0,.18);
+ transition:transform .2s,box-shadow .2s;
+}
+
+.cb-launch:hover{
+ transform:translateY(-3px);
+}
+
+.cb-launch:active{
+ transform:translateY(5px) scale(.97);
+ box-shadow:0 1px 0 #aa843b;
+}
+
+.cb-visual{
+ position:relative;
+ flex-shrink:0;
+ width:240px;
+ text-align:center;
+}
+
+.cb-avatar{
+ width:220px;
+ height:220px;
+ object-fit:cover;
+ border-radius:50%;
+ border:5px solid rgba(255,255,255,.8);
+ box-shadow:0 0 0 10px rgba(255,255,255,.1),
+ 0 15px 35px rgba(0,0,0,.2);
+ animation:cb-float 5s ease-in-out infinite;
+}
+
+.cb-speech{
+ position:relative;
+ display:inline-block;
+ margin-top:16px;
+ padding:10px 18px;
+ border-radius:18px;
+ background:rgba(255,255,255,.17);
+ border:1px solid rgba(255,255,255,.3);
+ backdrop-filter:blur(15px);
+ -webkit-backdrop-filter:blur(15px);
+ color:#fff;
+ font-size:13px;
+ font-weight:600;
+}
+
+.cb-note{
+ margin:16px 0 0;
+ color:#d5e9dd!important;
+ font-size:11px;
+}
+
+/* FLOATING ASK BUDDY BUTTON */
+
+.cb-floating{
+ position:fixed;
+ right:22px;
+ bottom:calc(22px + env(safe-area-inset-bottom,0px));
+ z-index:900;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:7px 19px 7px 7px;
+ border-radius:60px;
+ background:rgba(15,70,51,.94);
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ border:1px solid rgba(255,255,255,.6);
+ box-shadow:0 10px 35px rgba(0,0,0,.25);
+ text-decoration:none;
+ color:#fff!important;
+ transition:transform .2s;
+}
+
+.cb-floating img{
+ width:54px;
+ height:54px;
+ border-radius:50%;
+ object-fit:cover;
+ border:2px solid #eac66d;
+}
+
+.cb-floating strong{
+ display:block;
+ font-size:14px;
+ color:#fff;
+}
+
+.cb-floating small{
+ display:block;
+ font-size:10px;
+ color:#f4d58c;
+}
+
+.cb-floating:hover{
+ transform:translateY(-4px);
+}
+
+.cb-floating:active{
+ transform:scale(.94);
+}
+
+.cb-online{
+ position:absolute;
+ left:47px;
+ bottom:8px;
+ width:12px;
+ height:12px;
+ background:#5ce69a;
+ border:2px solid #fff;
+ border-radius:50%;
+}
+
+.cb-launch:focus-visible,
+.cb-floating:focus-visible{
+ outline:3px solid #eac66d;
+ outline-offset:5px;
+}
+
+@keyframes cb-float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-8px)}
+}
+
+@media(max-width:650px){
+ .cb-card{
+  padding:24px 18px;
+  gap:13px;
+  border-radius:24px;
+ }
+
+ .cb-card h2{
+  font-size:30px;
+ }
+
+ .cb-subtitle{
+  font-size:13px;
+ }
+
+ .cb-description{
+  font-size:12px;
+ }
+
+ .cb-visual{
+  width:105px;
+ }
+
+ .cb-avatar{
+  width:100px;
+  height:100px;
+  border-width:3px;
+ }
+
+ .cb-speech{
+  font-size:10px;
+  padding:7px;
+ }
+
+ .cb-features span{
+  font-size:10px;
+  padding:5px 8px;
+ }
+
+ .cb-launch{
+  padding:12px 18px;
+  font-size:13px;
+ }
+
+ .cb-new{
+  font-size:8px;
+  letter-spacing:1px;
+ }
+
+ .cb-floating{
+  right:12px;
+  bottom:calc(15px + env(safe-area-inset-bottom,0px));
+  padding:5px 13px 5px 5px;
+ }
+
+ .cb-floating img{
+  width:46px;
+  height:46px;
+ }
+
+ .cb-floating strong{
+  font-size:12px;
+ }
+
+ .cb-online{
+  left:38px;
+  bottom:6px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .cb-avatar{animation:none}
+ .cb-launch,.cb-floating{transition:none}
+}
+
+body{
+ padding-bottom:95px;
+}
+
+</style>
+<style>
+.cm2-launch{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin-top:18px;padding:24px 12px;border:1px solid #3f8b70;border-radius:20px;background:radial-gradient(ellipse at 85% 0%,#245e4b,#071d18 70%);text-align:center;color:#fff;animation:cm2glow 3s infinite alternate;cursor:default}
+.cm2-launch:after{content:"";position:absolute;top:-50%;left:-70%;height:200%;width:35%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff26,#ffffff65,#ffffff26,transparent);animation:cm2sweep 3.5s infinite;pointer-events:none}
+.cm2-top{font-size:10px;letter-spacing:1.5px;color:#9fe5c6}.cm2-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65ffc0;margin-right:6px;animation:cm2pulse 1.4s infinite}.cm2-brand{font-weight:900;font-size:clamp(26px,5vw,40px);letter-spacing:-1.5px;line-height:1.2;margin-top:16px}.cm2-brand span{color:#e8c576;text-shadow:0 0 16px #e8c57666}.cm2-sub{font-size:11px;letter-spacing:4px;color:#b6d6c9;margin:8px}.cm2-soon{display:inline-block;border:1px solid #c9a86188;border-radius:30px;padding:10px 18px;margin-top:12px;color:#f8d88f;font-size:12px;font-weight:bold;letter-spacing:1.5px;background:#e7bd6010}.cm2-foot{font-size:11px;color:#b6d6c9;margin-top:14px}
+@keyframes cm2sweep{0%{left:-70%}55%,100%{left:140%}}@keyframes cm2pulse{50%{opacity:.4;box-shadow:0 0 14px 5px #65ffc066}}@keyframes cm2glow{to{border-color:#91e6bc;box-shadow:inset 0 0 30px #3cf5b32a}}@media(prefers-reduced-motion:reduce){.cm2-launch,.cm2-launch:after,.cm2-dot{animation:none}}
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#portal">Skip to learning hub</a>
+
+<div class="top">
+ <div class="wrap">
+  Poyiloor, Kannur · Est. 1928
+  <span>Centenary 1928–2028</span>
+ </div>
+</div>
+
+<header>
+ <div class="wrap nav">
+
+  <a class="brand" href="#top">
+   <img src="logo.png" alt="School logo">
+   <div>
+    <b>POYILOOR CENTRAL LP SCHOOL</b>
+    <small>Achieving Excellence Together</small>
+   </div>
+  </a>
+
+  <button id="menu" aria-expanded="false" aria-controls="nav">
+   ☰ Menu
+  </button>
+
+  <nav id="nav">
+   <a href="#about">About</a>
+   <a href="#features">Academics</a>
+   <a href="#staff">Staff</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#videos">Videos</a>
+   <a href="admission.html">Admission</a>
+   <a href="#centralBuddy">AI Buddy</a>
+   <a class="button" href="#portal">Student Hub</a>
+  </nav>
+
+ </div>
+</header>
+
+<a class="ticker"
+href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
+ <b>LIVE</b>
+ <span>
+ CM KIDS 2026–27 · Daily Model Exams · GK Questions · Practice Tests · Join now →
+ </span>
+</a>
+
+<main id="top">
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+ <div class="wrap split">
+  <div>
+   <p class="eyebrow">
+    A LEGACY OF LEARNING · SINCE 1928
+   </p>
+
+   <h1>
+    Small steps.<br>
+    <em>Bright futures.</em>
+   </h1>
+
+   <p>
+    Welcome to Poyiloor Central LP School.
+    Learn, explore, create and grow with confidence.
+   </p>
+
+   <a class="button gold" href="#portal">
+    Explore Student Hub →
+   </a>
+
+   <a class="button glass" href="#admission">
+    Admissions
+   </a>
+  </div>
+
+  <figure>
+   <img src="school-front.jpg" alt="School building">
+   <figcaption>Our campus · Poyiloor</figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- QUICK NAVIGATION -->
+
+<div class="wrap shortcuts">
+ <a href="#portal">🎓 Student Hub</a>
+ <a href="#centralBuddy">✨ AI Buddy</a>
+ <a href="#features">📚 Academics</a>
+ <a href="#staff">👥 Our Staff</a>
+ <a href="#gallery">📷 Gallery</a>
+ <a href="#videos">▶ Videos</a>
+ <a href="#admission">💬 Enquiry</a>
+</div>
+
+<!-- CENTRAL BUDDY AI -->
+
+<section class="wrap cb-section" id="centralBuddy">
+
+ <div class="cb-card">
+
+  <div class="cb-content">
+
+   <span class="cb-new">
+    <span class="cb-dot"></span>
+    INTRODUCING · AI LEARNING
+   </span>
+
+   <h2>Central Buddy<span style="color:#ffe0a0"> ✦</span></h2>
+
+   <p class="cb-subtitle">
+    Your Personal AI Learning Companion
+   </p>
+
+   <p class="cb-description">
+    Meet your new AI learning friend!
+    Ask questions, explore new ideas,
+    practise English and learn at your own pace.
+   </p>
+
+   <div class="cb-features">
+    <span>✨ AI Powered</span>
+    <span>English</span>
+    <span>മലയാളം</span>
+    <span>🧮 Maths</span>
+    <span>🔊 Voice Learning</span>
+    <span>Classes 1–5</span>
+   </div>
+
+   <a class="cb-launch"
+   href="https://central-buddy.vcreations503.workers.dev/">
+    Ask Buddy ✨ <span>→</span>
+   </a>
+
+   <p class="cb-note">
+    Ask. Learn. Explore. Grow.<br>
+    Trial version · Learn with teacher or parent guidance.
+    AI can make mistakes. Never share personal information.
+   </p>
+
+  </div>
+
+  <div class="cb-visual">
+
+   <img class="cb-avatar"
+   src="central-buddy.PNG"
+   alt="Central Buddy AI student mascot">
+
+   <div class="cb-speech">
+    Hi! Let's learn together! 👋
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- DIGITAL LEARNING CAMPUS -->
+
+<section class="wrap" id="portal">
+
+ <p class="eyebrow">DIGITAL LEARNING CAMPUS</p>
+
+ <h2>Choose your class</h2>
+
+ <p>Learn · Play · Explore · Achieve</p>
+
+ <div class="classes" id="classes"></div>
+
+ <div class="grid two">
+
+  <article>
+   <h3>Class 4 · CM Kids</h3>
+   <p>Model exams, scores and progress.</p>
+
+   <a class="button"
+   href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
+    Open CM Kids Portal
+   </a>
+   <div class="cm2-launch" aria-label="CM Kids 2.0 new version, opening soon, not yet available">
+    <div class="cm2-top"><span class="cm2-dot"></span> NEXT GENERATION LEARNING</div>
+    <div class="cm2-brand">CM KIDS <span>2.0</span></div>
+    <div class="cm2-sub">NEW VERSION</div>
+    <div class="cm2-soon"><span class="cm2-dot"></span> OPENING SOON</div>
+    <div class="cm2-foot">A smarter learning experience awaits.</div>
+   </div>
+  </article>
+
+  <article>
+
+   <h3>Class 5 · Exams & Results</h3>
+
+   <a class="button"
+   href="class5_science_exam.html">
+    Basic Science · 20 marks / 20 min
+   </a>
+
+   <a class="button pale"
+   href="class5_science_exam.html#board">
+    Science Rank Board
+   </a>
+
+   <a class="button"
+   href="class5_math_exam.html">
+    Mathematics · 30 marks / 30 min
+   </a>
+
+   <a class="button pale"
+   href="https://script.google.com/macros/s/AKfycbwIv-gKzx2DyAixjNJ3P5949TCdY5ZhfqNoCUW5llGqw6jIXvoXqQYVJnY4h7dNGUsD/exec">
+    Mathematics Result Board
+   </a>
+
+  </article>
+
+  <article>
+
+   <h3>Digital Reading Library</h3>
+
+   <a class="button"
+   href="english_reading_corner_classwise.html">
+    English · 100 reading cards
+   </a>
+
+   <a class="button pale"
+   href="reading_library.html">
+    മലയാളം വായനാമൂല
+   </a>
+
+  </article>
+
+  <article>
+
+   <p class="eyebrow" id="date"></p>
+   <h3 id="greeting"></h3>
+   <p id="quote"></p>
+
+  </article>
+
+ </div>
+
+</section>
+
+<!-- CENTENARY CELEBRATION -->
+
+<section class="centenary" id="centenary">
+
+ <div class="wrap split">
+
+  <div class="hundred" id="centenaryMark">
+   100
+   <small>1928 — 2028</small>
+  </div>
+
+  <div>
+
+   <p class="eyebrow">CENTENARY CELEBRATION</p>
+
+   <h2>A century of learning</h2>
+
+   <p>
+    Established in 1928.
+    Looking forward to our centenary in 2028.
+   </p>
+
+   <a class="button gold" href="#about">
+    Our story
+   </a>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- ABOUT SCHOOL -->
+
+<section class="wrap" id="about">
+
+ <div class="split">
+
+  <div>
+
+   <p class="eyebrow">OUR STORY</p>
+
+   <h2>About our school</h2>
+
+   <p>
+    Established in 1928 under the Poyiloor Muslim
+    Jamath, our school provides education for
+    Classes 1 to 5. Our dedicated teachers encourage
+    creativity, confidence and academic excellence.
+   </p>
+
+   <a class="button"
+   href="https://schoolwiki.in/14537">
+    SchoolWiki →
+   </a>
+
+  </div>
+
+  <article>
+
+   <h3>Our vision</h3>
+
+   <p>
+    To nurture confident, creative and responsible
+    young learners.
+   </p>
+
+   <h3>Our mission</h3>
+
+   <p>
+    Inclusive, joyful and meaningful learning
+    for every child.
+   </p>
+
+   <h3>Our motto</h3>
+
+   <p>Achieving Excellence Together.</p>
+
+  </article>
+
+ </div>
+
+</section>
+
+<!-- ACADEMICS -->
+
+<section class="soft" id="features">
+
+ <div class="wrap">
+
+  <p class="eyebrow">LEARNING BEYOND BOOKS</p>
+
+  <h2>Academics</h2>
+
+  <div class="grid four">
+
+   <article>
+    <h3>English Communication</h3>
+    <p>Speaking and reading practice.</p>
+   </article>
+
+   <article>
+    <h3>AI & Technology</h3>
+    <p>Responsible digital learning.</p>
+    <a class="button pale" href="#centralBuddy">
+     Meet Central Buddy →
+    </a>
+   </article>
+
+   <article>
+    <h3>Academic Excellence</h3>
+    <p>
+     Worksheets, assessments and scholarship
+     preparation.
+    </p>
+   </article>
+
+   <article>
+    <h3>Activities & Celebrations</h3>
+    <p>Creative and cultural programmes.</p>
+   </article>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- STAFF DIRECTORY -->
+
+<section class="wrap" id="staff">
+
+ <p class="eyebrow">OUR TEAM</p>
+
+ <h2>Meet our teachers</h2>
+
+ <div class="grid three" id="staffList"></div>
+
+ <p class="muted" id="staffNote">
+  Staff profiles will be added after verification
+  and consent.
+ </p>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+
+<section class="soft" id="gallery"><div class="wrap"><p class="eyebrow">OUR MEMORIES</p><h2>Life at our school</h2><style>.album-folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.album-folder{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:0;border-radius:12px;padding:0;background:#263b32;color:white;cursor:pointer;text-decoration:none}.album-folder img{width:100%;height:100%;object-fit:cover;filter:blur(1.5px);transform:scale(1.04)}.album-folder:after{content:"";position:absolute;inset:0;background:#0006}.album-folder strong{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:white;font-size:clamp(12px,2vw,20px);padding:8px;z-index:1;text-shadow:0 1px 4px #000}.album-folder small{position:absolute;bottom:7px;right:8px;z-index:1;color:white;font-size:10px}.folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.folder-grid button{padding:0;border:0;background:none;cursor:pointer}.folder-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}@media(max-width:650px){.album-folders{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.album-folder{border-radius:8px}}.album-folder{width:100%;isolation:isolate}.album-folder strong{display:flex!important;align-items:center;justify-content:center;position:absolute!important;inset:0!important;color:#fff!important;z-index:3!important}.folder-grid[hidden],#folderFull[hidden],#folderBack[hidden]{display:none!important}.folder-tile{min-width:0;text-align:center}.folder-label{display:block;font-size:12px;font-weight:700;color:#174f43;padding:5px 0 8px}</style><div class="album-folders"><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(0)"><img src="sports-01.jpg" alt="" loading="lazy" decoding="async"><strong>Sports</strong><small>2 photos</small></button><span class="folder-label">Sports</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(1)"><img src="annual-day-01.jpg" alt="" loading="lazy" decoding="async"><strong>Annual Day</strong><small>2 photos</small></button><span class="folder-label">Annual Day</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(2)"><img src="graduation-01.jpg" alt="" loading="lazy" decoding="async"><strong>KG Graduation</strong><small>2 photos</small></button><span class="folder-label">KG Graduation</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(3)"><img src="admission-day-01.jpg" alt="" loading="lazy" decoding="async"><strong>Admission Day</strong><small>2 photos</small></button><span class="folder-label">Admission Day</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(4)"><img src="iftar.jpg" alt="" loading="lazy" decoding="async"><strong>Iftar</strong><small>1 photos</small></button><span class="folder-label">Iftar</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(5)"><img src="arabic-day-01.jpg" alt="" loading="lazy" decoding="async"><strong>Arabic Language Day</strong><small>2 photos</small></button><span class="folder-label">Arabic Language Day</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(6)"><img src="food-fest-01.jpg" alt="" loading="lazy" decoding="async"><strong>Food Festival</strong><small>3 photos</small></button><span class="folder-label">Food Festival</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(7)"><img src="school-tour.jpg" alt="" loading="lazy" decoding="async"><strong>School Tour</strong><small>1 photos</small></button><span class="folder-label">School Tour</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(8)"><img src="merite-01.jpg" alt="" loading="lazy" decoding="async"><strong>MERITE 2026</strong><small>2 photos</small></button><span class="folder-label">MERITE 2026</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(9)"><img src="diary-achievement.jpg" alt="" loading="lazy" decoding="async"><strong>Achievements</strong><small>2 photos</small></button><span class="folder-label">Achievements</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(10)"><img src="kg-gala.jpg" alt="" loading="lazy" decoding="async"><strong>KG Gala</strong><small>1 photos</small></button><span class="folder-label">KG Gala</span></div><div class="folder-tile"><button class="album-folder" onclick="openSchoolFolder(11)"><img src="campus.jpg" alt="" loading="lazy" decoding="async"><strong>Campus</strong><small>2 photos</small></button><span class="folder-label">Campus</span></div><div class="folder-tile"><button class="album-folder" onclick="openAlbum('arts')"><img src="arts-fest-01.jpg.PNG" alt="" loading="lazy"><strong>Arts Festival</strong><small>4 photos</small></button><span class="folder-label">Arts Festival</span></div><div class="folder-tile"><a class="album-folder" href="merite-2026/"><img src="merite-2026/Cover.jpg" alt="" loading="lazy"><strong>MERITE Full Album</strong></a><span class="folder-label">MERITE Full Album</span></div></div><dialog id="schoolFolder" style="border:0;border-radius:14px;width:min(850px,94vw);max-height:90vh;padding:14px"><button onclick="this.parentElement.close()" style="float:right">Close ×</button><h3 id="folderTitle"></h3><div id="folderGrid" class="folder-grid"></div><img id="folderFull" hidden style="width:100%;max-height:70vh;object-fit:contain" alt=""><button id="folderBack" hidden onclick="folderBackToGrid()">‹ Back to album</button></dialog><script>const schoolFolders=[["Sports",["sports-01.jpg","sports-02.jpg"]],["Annual Day",["annual-day-01.jpg","annual-day-02.jpg"]],["KG Graduation",["graduation-01.jpg","graduation-02.jpg"]],["Admission Day",["admission-day-01.jpg","admission-day-02.jpg"]],["Iftar",["iftar.jpg"]],["Arabic Language Day",["arabic-day-01.jpg","arabic-day-02.jpg"]],["Food Festival",["food-fest-01.jpg","food-fest-02.jpg","food-fest-03.jpg"]],["School Tour",["school-tour.jpg"]],["MERITE 2026",["merite-01.jpg","merite-02.jpg"]],["Achievements",["diary-achievement.jpg","quiz-winners.jpg"]],["KG Gala",["kg-gala.jpg"]],["Campus",["campus.jpg","school-front.jpg"]]];function folderBackToGrid(){document.getElementById("folderGrid").hidden=false;document.getElementById("folderFull").hidden=true;document.getElementById("folderBack").hidden=true}function openSchoolFolder(i){const [title,paths]=schoolFolders[i];const d=document.getElementById("schoolFolder"),g=document.getElementById("folderGrid");document.getElementById("folderTitle").textContent=title;folderBackToGrid();g.replaceChildren(...paths.map(src=>{const b=document.createElement("button"),im=new Image();im.src=src;im.alt=title;im.loading="lazy";b.append(im);b.onclick=()=>{g.hidden=true;const f=document.getElementById("folderFull");f.src=src;f.alt=title;f.hidden=false;document.getElementById("folderBack").hidden=false};return b}));d.showModal()}</script></div></section>
+
+<!-- VIDEO GALLERY -->
+
+<section class="wrap" id="videos">
+
+ <p class="eyebrow">SCHOOL STORIES</p>
+
+ <h2>Video gallery</h2>
+
+ <div class="grid three" id="videoList"></div>
+
+</section>
+
+<!-- ADMISSION ENQUIRY -->
+
+<section class="centenary" id="admission">
+
+ <div class="wrap split">
+
+  <div>
+
+   <p class="eyebrow">JOIN OUR SCHOOL FAMILY</p>
+
+   <h2>Begin your child's learning journey</h2>
+
+   <p>Admission enquiries · Classes 1 to 5</p>
+   <p>Admissions 2027–28 · January Admission Day</p>
+   <a class="button gold" href="admission.html">Explore School &amp; Pre-register →</a>
+
+  </div>
+
+  <div>
+
+   <h3><a href="tel:+919072915659">+91 90729 15659</a></h3>
+
+   <a class="button gold"
+   id="whatsapp"
+   href="https://wa.me/919072915659">
+    WhatsApp Enquiry →
+   </a>
+
+   <p>Send a pre-filled enquiry message.</p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- CONTACT INFORMATION -->
+
+<section class="wrap" id="contact">
+
+ <h2>Contact us</h2>
+
+ <div class="split">
+
+  <div>
+
+   <p>
+    Central Poyiloor, PO Poyiloor,
+    Kannur, Kerala – 670693
+   </p>
+
+   <p>School code: 14537</p>
+
+   <p>
+    School office:
+    <a href="tel:+919072915659">
+     9072915659
+    </a>
+   </p>
+
+   <p>
+    <a href="mailto:VCreations503@gmail.com">
+     VCreations503@gmail.com
+    </a>
+   </p>
+
+  </div>
+
+  <article class="creator">
+
+   <img src="Saad noushad.JPG"
+   alt="Website creator" loading="lazy">
+
+   <div>
+
+    <small>CONCEPT & WEBSITE DEVELOPMENT</small>
+
+    <h3>Saad Noushad</h3>
+
+    <p>Teacher · Developed with AI Assistance</p>
+
+   </div>
+
+  </article>
+
+ </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+ © 2026 Poyiloor Central LP School · Established 1928
+
+ <a href="#top">Back to top ↑</a>
+
+</footer>
+
+<!-- FLOATING CENTRAL BUDDY BUTTON -->
+
+<a class="cb-floating"
+href="https://central-buddy.vcreations503.workers.dev/"
+aria-label="Open Central Buddy AI learning assistant">
+
+ <img src="central-buddy.PNG"
+ alt="">
+
+ <span class="cb-online" aria-hidden="true"></span>
+
+ <div>
+  <strong>Ask Buddy ✨</strong>
+  <small>AI Learning Companion</small>
+ </div>
+
+</a>
+
+<!-- FULL SCREEN PHOTO VIEWER -->
+
+<dialog id="viewer">
+
+ <div class="viewerbar">
+
+  <b id="albumTitle"></b>
+
+  <button onclick="viewer.close()">
+   Close ×
+  </button>
+
+ </div>
+
+ <div class="viewerbody">
+
+  <button onclick="changePhoto(-1)"
+  aria-label="Previous">❮</button>
+
+  <img id="viewerImage" alt="School photo">
+
+  <button onclick="changePhoto(1)"
+  aria-label="Next">❯</button>
+
+ </div>
+
+ <p id="counter"></p>
+
+</dialog>
+
+<!-- WEBSITE JAVASCRIPT -->
+
+<script src="campus.js"></script>
+
+</body>
+</html>
