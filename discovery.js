@@ -1,9 +1,10 @@
 /* PCLPS class-wise practice extension. No accounts, analytics or saved marks. */
 (() => {
 'use strict';
-const grade = Number(new URLSearchParams(location.search).get('class')) || 1;
+const standaloneCodeQuest = document.body?.dataset.activity === 'code-quest';
+const grade = standaloneCodeQuest ? 5 : Number(new URLSearchParams(location.search).get('class')) || 1;
 const tabs = document.getElementById('tabs'), panel = document.getElementById('activity');
-if (!tabs || !panel || grade < 1 || grade > 5 || !Number.isInteger(grade)) return;
+if ((!tabs && !standaloneCodeQuest) || !panel || grade < 1 || grade > 5 || !Number.isInteger(grade)) return;
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent=text; if(cls)n.className=cls; return n; };
 const shuffle = arr => {let out=[...arr]; for(let i=out.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];} return out;};
 let area, status;
@@ -158,8 +159,9 @@ const sets={
 3:[['Little Shopkeeper',()=>shop(false)],['Story Sequencer',story],['Multiplication Maze',multiplication],['Habitat Explorer',habitat]],
 4:[['Fraction Lab',fraction],['Kerala Explorer',kerala],['Eco Mission',eco],['English Detective',detective],['Logic Lab',logic]],
 5:[['Circuit Builder',circuit],['Budget Challenge',()=>shop(true)],['Geometry Studio',geometry],['Code Quest',code],['Science Detective',science]]};
+if(standaloneCodeQuest){code();return;}
 const title=el('p','✨ New Activities Unlocked','dl-unlocked-heading'); title.id='new-activities';tabs.before(title);
 sets[grade].push(['വാക്കും വാക്യവും',malayalamBuild],['വായിച്ചു കണ്ടെത്താം',malayalamRead]);
-sets[grade].forEach(([label,fn])=>{const b=el('button',label,'dl-new-tab');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));if('speechSynthesis' in window)window.speechSynthesis.cancel();fn();};tabs.append(b);});
+sets[grade].forEach(([label,fn])=>{const b=el('button',label,'dl-new-tab');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{if(label==='Code Quest'){location.assign('code-quest.html');return;}tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));if('speechSynthesis' in window)window.speechSynthesis.cancel();fn();};tabs.append(b);});
 })();
 
