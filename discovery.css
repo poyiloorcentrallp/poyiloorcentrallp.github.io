@@ -38,3 +38,23 @@
 .dl-circuit-part small{font-size:.7rem}
 .dl-powered{border-style:solid;border-color:#e8b330;background:#fff0a3}
 @media(max-width:480px){.dl-row{gap:5px}.dl-button{padding:9px 12px;font-size:1rem}.dl-picture{font-size:1.65rem}.dl-memory{gap:5px}.dl-memory button{height:57px;padding:4px 0}#tabs .dl-new-tab{font-size:.9rem;padding:10px 12px}}
+
+
+/* Centered, accessible success dialog and step-by-step robot controls. */
+.dl-celebration{position:fixed;inset:0;display:grid;place-items:center;z-index:2000;background:#092f27cf;padding:20px;overflow:auto}
+.dl-celebration-card{width:min(100%,430px);padding:clamp(20px,5vw,38px);border-radius:26px;background:linear-gradient(145deg,#fffdf2,#fff1c6);color:#164c3d;text-align:center;box-shadow:0 20px 70px #0006;border:3px solid #e8b64b;animation:dl-winner .38s ease-out}
+.dl-celebration-card h2{color:#164c3d;font-size:clamp(32px,7vw,50px);margin:5px 0}
+.dl-celebration-card h3{font-size:clamp(19px,5vw,25px);margin:5px 0;color:#79500b}
+.dl-celebration-card p{margin:8px 0;font-weight:700}
+.dl-celebration-icon{font-size:clamp(55px,13vw,90px);line-height:1.15}
+.dl-celebration-next{width:100%;margin-top:16px;font-size:1.15rem}
+@keyframes dl-winner{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.dl-code-hint{padding:10px 14px;border:1px solid #e8b64b;background:#fff3d0;border-radius:12px;font-weight:900;text-align:center}
+.dl-arrow-pad{display:grid;grid-template-columns:repeat(3,58px);gap:5px;justify-content:center}
+.dl-arrow{font-size:1.55rem;min-height:53px;margin:0;padding:7px}
+.dl-arrow[data-direction="↑"]{grid-column:2;grid-row:1}
+.dl-arrow[data-direction="←"]{grid-column:1;grid-row:2}
+.dl-arrow[data-direction="↓"]{grid-column:2;grid-row:2}
+.dl-arrow[data-direction="→"]{grid-column:3;grid-row:2}
+.dl-robot-cell{border:2px solid #bc851b;background:#ffe8a7}
+@media(prefers-reduced-motion:reduce){.dl-celebration-card{animation:none}}
