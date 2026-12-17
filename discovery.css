@@ -1,0 +1,40 @@
+/* Added styles scoped to new practice activities. */
+.dl-unlocked-heading{font-weight:900;color:#175f49;margin:18px 0 7px;font-size:1.12rem}
+#tabs .dl-new-tab{border:1px solid #bd8b2e;background:#fff5db;color:#50390d;min-height:44px}
+#tabs .dl-new-tab[aria-pressed=true]{background:#164c3d;color:#fff;border-color:#164c3d}
+.dl-kicker{font-size:.75rem;font-weight:900;letter-spacing:1px;color:#28704f;margin:0}
+.dl-area{display:grid;gap:12px;min-width:0}
+.dl-area>p{margin:0}.dl-area>button{justify-self:start}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dl-button{min-height:48px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.dl-button:disabled{opacity:.55;cursor:default;transform:none}
+.dl-button[aria-pressed=true]{background:#ad751d;color:#fff}
+.dl-visual{font-weight:900;font-size:clamp(1.15rem,4vw,1.85rem);padding:15px;background:#edf5ef;border-radius:15px;text-align:center;overflow-wrap:anywhere}
+.dl-status{min-height:35px;color:#164c3d;font-weight:800}
+.dl-label{display:grid;gap:5px;font-weight:800;max-width:420px}
+.dl-picture{font-size:2rem;min-width:58px;padding:8px 14px}
+.dl-memory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:480px}
+.dl-memory button{min-width:0;padding:8px 0;height:67px}
+.dl-goods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
+.dl-tile{border:1px solid #dce8e0;border-radius:15px;padding:10px;text-align:center;min-width:0}
+.dl-tile .dl-row{justify-content:center}
+.dl-tile .dl-visual{font-size:2rem;background:transparent;padding:5px}
+.dl-pie{width:min(230px,100%);aspect-ratio:1;border:2px solid #7f805a;border-radius:50%;margin:0 auto}
+.dl-clock{position:relative;width:min(260px,100%);aspect-ratio:1;border:5px solid #164c3d;background:#fffbed;border-radius:50%;margin:auto}
+.dl-clock-num{position:absolute;transform:translate(-50%,-50%);font-weight:900}
+.dl-hand{position:absolute;bottom:50%;left:50%;transform-origin:center bottom;border-radius:8px}
+.dl-hour{height:26%;width:8px;background:#164c3d}
+.dl-minute{height:36%;width:5px;background:#b66e16}
+.dl-clock-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;background:#164c3d}
+.dl-districts{display:grid;gap:4px;max-width:350px;margin:auto;width:100%;background:#e5f1ee;border-radius:20px;padding:12px}
+.dl-districts button{margin:0;min-height:44px;justify-self:center;width:95%}
+.dl-districts p{font-size:.85rem;margin:2px}
+.dl-geometry{display:grid;gap:2px;border:2px solid #43856e;background:#43856e;margin:auto}
+.dl-geometry span{aspect-ratio:1;background:#d4ebde;display:grid;place-items:center;font-size:.8rem}
+.dl-code,.dl-circuit{display:grid;gap:5px;width:min(100%,330px);margin:auto}
+.dl-code-cell{aspect-ratio:1;display:grid;place-items:center;background:#e7f1eb;border:1px solid #b9cfc0;border-radius:8px;font-size:clamp(1.1rem,5vw,1.6rem)}
+.dl-circuit{grid-template-columns:repeat(3,minmax(0,1fr));border:3px dashed #a3b6a9;padding:8px;border-radius:16px}
+.dl-circuit-part{background:#edf4ee;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.7rem;line-height:1.2}
+.dl-circuit-part small{font-size:.7rem}
+.dl-powered{border-style:solid;border-color:#e8b330;background:#fff0a3}
+@media(max-width:480px){.dl-row{gap:5px}.dl-button{padding:9px 12px;font-size:1rem}.dl-picture{font-size:1.65rem}.dl-memory{gap:5px}.dl-memory button{height:57px;padding:4px 0}#tabs .dl-new-tab{font-size:.9rem;padding:10px 12px}}
