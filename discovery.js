@@ -11,7 +11,33 @@ function start(title, intro) {
  panel.replaceChildren(); panel.append(el('p','NEW ACTIVITY · CLASS '+grade,'dl-kicker'),el('h3',title),el('p',intro));
  area=el('div',undefined,'dl-area'); status=el('p','','dl-status');status.setAttribute('role','status');panel.append(area,status);
 }
-function say(s){status.textContent=s}
+let celebrationPending=false;
+function celebrate(message){
+ if(celebrationPending || document.querySelector('.dl-celebration'))return;
+ celebrationPending=true;
+ queueMicrotask(()=>{
+  celebrationPending=false;
+  const previous=document.activeElement;
+  const overlay=el('div',undefined,'dl-celebration');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Success');
+  const card=el('div',undefined,'dl-celebration-card');
+  card.append(el('div','🎉','dl-celebration-icon'),el('h2','SUCCESS!'),el('h3','YOU ARE A WINNER!'),el('p','മിടുക്കൻ! / മിടുക്കി!'),el('p',message));
+  const next=Array.from(panel.querySelectorAll('button')).find(b=>!b.disabled&&/^(Next|Finish|Play again)/i.test(b.textContent));
+  const close=()=>{overlay.remove();if(previous&&previous.isConnected)previous.focus();};
+  const go=button(next?'Next challenge →':'Continue →',()=>{close();if(next&&next.isConnected&&!next.disabled)next.click();},card,'dl-button dl-celebration-next');
+  overlay.append(card);document.body.append(overlay);go.focus();
+  overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='Tab'){e.preventDefault();go.focus();}});
+ });
+}
+const isSuccess=s=>/^(⭐|🌟|🏆|💡)/u.test(s)&&!/One step forward|Great match|not |try again/i.test(s);
+function say(s){status.textContent=s;if(isSuccess(s))celebrate(s)}
+// Apply the same central success feedback to pre-existing activity widgets.
+if(typeof MutationObserver!=='undefined'){
+ let lastFeedback='';
+ new MutationObserver(()=>{const f=panel.querySelector('.feedback');const t=f?f.textContent.trim():'';
+ if(t&&t!==lastFeedback&&(/^(⭐|🏆|🌟)/u.test(t)||/^Well done/i.test(t)))celebrate(t);
+ lastFeedback=t;
+ }).observe(panel,{subtree:true,childList:true,characterData:true});
+}
 function button(label, action, parent=area, cls='dl-button'){
  const b=el('button',label,cls);b.type='button';b.onclick=action;parent.append(b);return b;
 }
@@ -71,7 +97,7 @@ function shop(budgetMode=false){
  }show();
 }
 const story=()=>order('Story Sequencer','Put the events in a sensible order.',[['🌱 Planting a seed',['🫘 Plant seed','💧 Water soil','🌱 Shoot grows','🌻 Flower blooms']],['🎒 Getting ready for school',['🛏 Wake up','🪥 Brush teeth','🎒 Pack bag','🏫 Go to school']],['📚 Borrow a book',['Choose a book','Borrow it','Read it','Return it']]]);
-function multiplication(){const paths=[[2,3,4,5],[3,4,5,6],[4,5,6,7]];let level=0;function show(){start('Multiplication Maze','Choose the correct stepping stone to move towards the finish.');let step=0;const n=paths[level];let track=visual('🚩 ○ ○ ○ ○ 🏁'),prompt=visual('');const options=row();const next=button('Next maze →',()=>{level=(level+1)%paths.length;show()});next.disabled=true;function render(){options.replaceChildren();track.textContent='🚩 '+n.map((_,j)=>j<step?'✅':'○').join(' ')+' 🏁';if(step===n.length){prompt.textContent='🏆 Finish!';next.disabled=false;return;}const a=n[step],b=level+2,answer=a*b;prompt.textContent=a+' × '+b+' = ?';shuffle([answer,answer+b,answer-b]).forEach(v=>button(String(v),()=>{if(v===answer){step++;say('⭐ One step forward!');render();}else say('Try counting '+b+' groups of '+a+'.');},options));}render();}show();}
+function multiplication(){const paths=[[2,3,4,5],[3,4,5,6],[4,5,6,7]];let level=0;function show(){start('Multiplication Maze','Choose the correct stepping stone to move towards the finish.');let step=0;const n=paths[level];let track=visual('🚩 ○ ○ ○ ○ 🏁'),prompt=visual('');const options=row();const next=button('Next maze →',()=>{level=(level+1)%paths.length;show()});next.disabled=true;function render(){options.replaceChildren();track.textContent='🚩 '+n.map((_,j)=>j<step?'✅':'○').join(' ')+' 🏁';if(step===n.length){prompt.textContent='🏆 Finish!';next.disabled=false;say('🏆 You completed the maze!');return;}const a=n[step],b=level+2,answer=a*b;prompt.textContent=a+' × '+b+' = ?';shuffle([answer,answer+b,answer-b]).forEach(v=>button(String(v),()=>{if(v===answer){step++;say('⭐ One step forward!');render();}else say('Try counting '+b+' groups of '+a+'.');},options));}render();}show();}
 const habitat=()=>quiz('Habitat Explorer','Where does each animal usually live?', [['🐠 Fish',['Pond','Desert','Tree'],'Pond','Fish live in water.'],['🐪 Camel',['Ocean','Desert','Pond'],'Desert','Camels can live in dry desert habitats.'],['🐒 Monkey',['Forest','Ocean','Iceberg'],'Forest','Many monkeys live in forests.'],['🐸 Frog',['Polar ice','Pond edge','Dry sand'],'Pond edge','Frogs need moisture and many live near freshwater.'],['🐬 Dolphin',['Sea','Forest','Desert'],'Sea','Dolphins live in water.']]);
 function fraction(){const qs=[[4,1],[4,3],[8,3],[2,1],[6,5]];let i=0;function show(){const [d,n]=qs[i];let selected=new Set();start('Fraction Lab','Select equal slices to make the requested fraction.');visual('Make '+n+'/'+d);const pie=el('div',undefined,'dl-pie');pie.setAttribute('role','img');area.append(pie);let count=visual('0/'+d);let r=row();function draw(){let stops=Array.from({length:d},(_,j)=>(selected.has(j)?'#efb447':'#dce8df')+' '+j*360/d+'deg '+(j+1)*360/d+'deg');pie.style.background='repeating-conic-gradient(transparent 0deg,transparent '+(360/d-2)+'deg,#6b786a '+(360/d-2)+'deg '+360/d+'deg),conic-gradient('+stops.join(',')+')';count.textContent=selected.size+'/'+d;pie.setAttribute('aria-label',count.textContent+' slices selected');next.disabled=true;}for(let j=0;j<d;j++){let b=button(String(j+1),()=>{if(selected.has(j))selected.delete(j);else selected.add(j);b.setAttribute('aria-pressed',String(selected.has(j)));draw();},r);b.setAttribute('aria-label','Slice '+(j+1));b.setAttribute('aria-pressed','false');}button('Check',()=>{if(selected.size===n){say('⭐ '+n+' of '+d+' equal parts!');next.disabled=false;}else say('Choose exactly '+n+' slices.');});const next=button('Next →',()=>{i=(i+1)%qs.length;show()});next.disabled=true;draw();}show();}
 function kerala(){const districts=['Kasaragod','Kannur','Wayanad','Kozhikode','Malappuram','Palakkad','Thrissur','Ernakulam','Idukki','Kottayam','Alappuzha','Pathanamthitta','Kollam','Thiruvananthapuram'];const qs=[['Find our school district','Kannur','Poyiloor is in Kannur district.'],['Find Kerala’s capital district','Thiruvananthapuram','The state capital is Thiruvananthapuram.'],['Find the district of Munnar','Idukki','Munnar is in Idukki.'],['Find the northernmost district','Kasaragod','Kasaragod is at the northern end of Kerala.'],['Find the district of Bekal Fort','Kasaragod','Bekal Fort is in Kasaragod.']];let i=0;function show(){start('Kerala Explorer','Explore districts using a simplified north-to-south district guide (not a boundary map).');visual(qs[i][0]);const guide=el('div',undefined,'dl-districts');area.append(guide);introText('North ↑ · Arabian Sea to the west',guide);districts.forEach((d,j)=>button(d,()=>{if(d===qs[i][1]){say('⭐ '+qs[i][2]);next.disabled=false;}else say('Try another district.');},guide));introText('South ↓',guide);const next=button('Next district →',()=>{i=(i+1)%qs.length;show()});next.disabled=true;button('Explore Kerala art forms',()=>quiz('Kerala Explorer','Identify the traditional art form.',[['A dance-drama with colourful makeup and costumes',['Kathakali','Oppana','Thiruvathira'],'Kathakali','Kathakali tells stories through movement and expression.'],['A ceremonial art particularly associated with North Malabar',['Theyyam','Margamkali','Kolkali'],'Theyyam','Theyyam is a living ritual tradition in northern Kerala.'],['A traditional group dance associated with Muslim wedding celebrations',['Oppana','Kathakali','Theyyam'],'Oppana','Oppana is performed as part of wedding celebrations.']]));}show();}
@@ -81,8 +107,51 @@ const logic=()=>quiz('Logic Lab','Find the rule or decode the pattern.',[['2, 4,
 function circuit(){start('Circuit Builder','Build a complete circuit with a battery, bulb, connecting wires and a closed switch.');let selected=new Set();const parts=['Battery','Bulb','Wire A','Wire B','Wire C','Switch'];let closed=false;const circuitView=el('div',undefined,'dl-circuit');area.append(circuitView);let r=row();function draw(){let on=parts.every(x=>selected.has(x))&&closed;const symbols=[['Battery','🔋'],['Wire A','━━'],['Bulb',on?'💡':'⚪'],['Wire B','━━'],['Switch',closed?'━':'╱'],['Wire C','━━']];circuitView.replaceChildren();symbols.forEach(([name,icon])=>{let tile=el('div',selected.has(name)?icon:'·','dl-circuit-part');tile.append(el('small',name));circuitView.append(tile);});circuitView.classList.toggle('dl-powered',on);say(on?'💡 The bulb lights up! The loop is closed.':'A complete conducting loop is needed.');}
  parts.forEach(p=>{let b=button(p,()=>{if(selected.has(p))selected.delete(p);else selected.add(p);b.setAttribute('aria-pressed',String(selected.has(p)));draw();},r);b.setAttribute('aria-pressed','false');});let sw=button('Close switch',()=>{closed=!closed;sw.textContent=closed?'Open switch':'Close switch';draw();});button('Reset',circuit);draw();}
 function geometry(){const qs=[[4,3],[5,2],[6,4],[3,3]];let i=0;function show(){const [w,h]=qs[i];start('Geometry Studio','Count the unit squares and find area and perimeter.');visual(w+' cm × '+h+' cm');let grid=el('div',undefined,'dl-geometry');grid.style.gridTemplateColumns='repeat('+w+',1fr)';grid.style.width='min(100%, '+w*42+'px)';grid.setAttribute('aria-label',w+' columns and '+h+' rows of unit squares');for(let j=0;j<w*h;j++)grid.append(el('span','1'));area.append(grid);let ar=numberInput('Area (cm²)'),pe=numberInput('Perimeter (cm)');button('Check',()=>{if(ar.value!==''&&pe.value!==''&&Number(ar.value)===w*h&&Number(pe.value)===2*(w+h)){say('⭐ Area and perimeter are correct!');next.disabled=false;}else say('Area = length × width. Perimeter = 2 × (length + width).');});let next=button('Next shape →',()=>{i=(i+1)%qs.length;show()});next.disabled=true;}show();}
-function code(){const levels=[{n:4,start:12,end:3,blocks:[5,9,10]},{n:5,start:20,end:4,blocks:[6,11,16,18,13]},{n:4,start:15,end:0,blocks:[5,6,9]}];let i=0;function show(){const {n,start:from,end,blocks}=levels[i];start('Code Quest','Queue arrow instructions, then run your program to guide the robot to the flag without obstacles.');let commands=[],pos=from;const grid=el('div',undefined,'dl-code');grid.style.gridTemplateColumns='repeat('+n+',1fr)';area.append(grid);const list=visual('No instructions yet');function draw(){grid.replaceChildren();for(let j=0;j<n*n;j++){let tile=el('div',j===pos?'🤖':j===end?'🏁':blocks.includes(j)?'🧱':'·','dl-code-cell');grid.append(tile);}list.textContent=commands.join(' ')||'No instructions yet';}const r=row();const dirs={'↑':[-1,0],'↓':[1,0],'←':[0,-1],'→':[0,1]};Object.keys(dirs).forEach(d=>button(d,()=>{if(commands.length<30){commands.push(d);pos=from;draw();next.disabled=true;}},r));button('Undo',()=>{commands.pop();pos=from;draw();next.disabled=true;});button('Clear',()=>{commands=[];pos=from;draw();next.disabled=true;});button('Run program',()=>{pos=from;next.disabled=true;for(let d of commands){const [dr,dc]=dirs[d];let rr=Math.floor(pos/n)+dr,cc=pos%n+dc,nd=rr*n+cc;if(rr<0||rr>=n||cc<0||cc>=n||blocks.includes(nd)){say('Robot hit an obstacle or edge. Edit your code.');draw();return;}pos=nd;}draw();if(pos===end){say('🏆 Program successful!');next.disabled=false;}else say('Not at the flag yet. Add or edit instructions.');});const next=button('Next level →',()=>{i=(i+1)%levels.length;show()});next.disabled=true;draw();}show();}
+function code(){
+ const levels=[{n:4,start:12,end:3,blocks:[5,9,10]},{n:5,start:20,end:4,blocks:[6,11,16,18,13]},{n:4,start:15,end:0,blocks:[5,6,9]}];let i=0;
+ const dirs={'↑':[-1,0],'↓':[1,0],'←':[0,-1],'→':[0,1]};
+ const labels={'↑':'Up / മുകളിലേക്ക്','↓':'Down / താഴേക്ക്','←':'Left / ഇടത്തേക്ക്','→':'Right / വലത്തേക്ക്'};
+ function show(){
+  const {n,start:from,end,blocks}=levels[i];start('Code Quest','അമ്പടയാളം അമർത്തൂ. ഓരോ അമർത്തലിലും റോബോട്ട് ഒരു കളം നീങ്ങും. പതാകയിലെത്തിക്കൂ! Tap an arrow to move one square towards the flag.');
+  const currentArea=area;let commands=[],pos=from,history=[from],replaying=false,won=false;
+  const step=(p,d)=>{const [dr,dc]=dirs[d],rr=Math.floor(p/n)+dr,cc=p%n+dc,v=rr*n+cc;return rr<0||rr>=n||cc<0||cc>=n||blocks.includes(v)?null:v;};
+  function route(p){let q=[[p,[]]],seen=new Set([p]);for(let k=0;k<q.length;k++){let [v,path]=q[k];if(v===end)return path;for(let d of Object.keys(dirs)){let z=step(v,d);if(z!==null&&!seen.has(z)){seen.add(z);q.push([z,[...path,d]]);}}}return [];}
+  visual('Level '+(i+1)+' / '+levels.length+' · Shortest route: '+route(from).length+' steps');
+  const grid=el('div',undefined,'dl-code');grid.style.gridTemplateColumns='repeat('+n+',1fr)';area.append(grid);
+  const guidance=el('p','','dl-code-hint');area.append(guidance);
+  const list=visual('Steps: 0');
+  const pad=el('div',undefined,'dl-arrow-pad');area.append(pad);
+  let arrows=[];
+  function draw(){grid.replaceChildren();for(let j=0;j<n*n;j++){let tile=el('div',j===pos?'🤖':j===end?'🏁':blocks.includes(j)?'🧱':'·','dl-code-cell');if(j===pos)tile.classList.add('dl-robot-cell');grid.append(tile);}
+    list.textContent='Steps: '+commands.length+' · '+(commands.join(' ')||'—');
+    const remaining=route(pos);guidance.textContent=pos===end?'🏁 Goal reached!':remaining.length?'💡 Next suggested arrow: '+remaining[0]+' · '+labels[remaining[0]]+' · '+remaining.length+' steps left':'No clear route. Undo to continue.';
+    arrows.forEach(b=>b.disabled=replaying||won);
+  }
+  function move(d){if(replaying||won)return;let v=step(pos,d);if(v===null){say('🚧 Blocked! Try the suggested arrow. / മറ്റൊരു ദിശ തിരഞ്ഞെടുക്കൂ.');return;}
+    pos=v;commands.push(d);history.push(v);won=pos===end;next.disabled=!won;draw();if(won)say('🏆 You reached the flag in '+commands.length+' steps!');else say('Keep going! / തുടരൂ!');
+  }
+  for(const d of ['↑','←','↓','→']){let b=button(d,()=>move(d),pad,'dl-button dl-arrow');b.setAttribute('aria-label',labels[d]);b.dataset.direction=d;arrows.push(b);}
+  const controls=row();button('Undo / പിന്നോട്ട്',()=>{if(replaying||!commands.length)return;commands.pop();history.pop();pos=history[history.length-1];won=false;next.disabled=true;draw();say('One step undone.');},controls);
+  button('Reset / വീണ്ടും',()=>{if(!replaying)show()},controls);
+  button('▶ Replay program',()=>{if(replaying||!commands.length)return;replaying=true;let frames=[...history],k=0;function frame(){if(!currentArea.isConnected)return;pos=frames[k++];draw();if(k<frames.length)setTimeout(frame,350);else{replaying=false;draw();say('Replay finished. / പ്രോഗ്രാം പൂർത്തിയായി.');}}frame();},controls);
+  const next=button('Next level →',()=>{if(!replaying){i=(i+1)%levels.length;show();}});next.disabled=true;draw();
+ }show();
+}
 const science=()=>quiz('Science Detective','Use the evidence to choose the best explanation.',[['A wet cloth dried faster in sunshine than shade.',['Heat speeds evaporation','Cloth became heavier','Water froze'],'Heat speeds evaporation','Warmth can speed up evaporation.'],['A magnet picks up an iron nail, not a wooden stick.',['Iron is attracted to magnets','All solids are magnetic','Wood melts'],'Iron is attracted to magnets','Many iron objects are magnetic.'],['Ice melts in a warm room.',['It gains heat','It loses all mass','It becomes salt'],'It gains heat','Heat changes ice from solid to liquid.'],['Two identical plants: one gets light, the other is in darkness. Which test is fair?',['Give both same water and soil','Give only one water','Use different plants and soils'],'Give both same water and soil','Change one variable at a time.'],['A shadow moves during the day.',['The Sun appears to move across the sky','The object changes colour','The shadow has its own light'],'The Sun appears to move across the sky','Earth’s rotation changes the Sun’s apparent position.']]);
+const malayalamWords={
+ 1:[['🌳 മരം: അക്ഷരങ്ങൾ ചേർക്കൂ',['മ','രം']],['🏠 വീട്',['വീ','ട്']],['🐟 മീൻ',['മീ','ൻ']],['🥭 മാങ്ങ',['മാ','ങ്ങ']]],
+ 2:[['🌼 Flower',['പൂ','വ്']],['☁️ Cloud',['മേ','ഘം']],['🌧 Rain',['മ','ഴ']],['🦋 Butterfly',['ചി','ത്ര','ശ','ല','ഭം']]],
+ 3:[['ഞാൻ ദിവസവും സ്കൂളിൽ പോകുന്നു.',['ഞാൻ','ദിവസവും','സ്കൂളിൽ','പോകുന്നു.']],['പക്ഷി ആകാശത്ത് പറക്കുന്നു.',['പക്ഷി','ആകാശത്ത്','പറക്കുന്നു.']],['കുട്ടികൾ പൂന്തോട്ടത്തിൽ കളിക്കുന്നു.',['കുട്ടികൾ','പൂന്തോട്ടത്തിൽ','കളിക്കുന്നു.']]],
+ 4:[['അമ്മ മുറ്റത്ത് ചെടി നട്ടു.',['അമ്മ','മുറ്റത്ത്','ചെടി','നട്ടു.']],['നാം ജലം പാഴാക്കരുത്.',['നാം','ജലം','പാഴാക്കരുത്.']],['ഗ്രന്ഥശാലയിൽ ധാരാളം പുസ്തകങ്ങളുണ്ട്.',['ഗ്രന്ഥശാലയിൽ','ധാരാളം','പുസ്തകങ്ങളുണ്ട്.']]],
+ 5:[['മഴ പെയ്തപ്പോൾ കുട്ടികൾ കുട വിരിച്ചു.',['മഴ','പെയ്തപ്പോൾ','കുട്ടികൾ','കുട','വിരിച്ചു.']],['പരിസ്ഥിതി സംരക്ഷണം എല്ലാവരുടെയും ഉത്തരവാദിത്തമാണ്.',['പരിസ്ഥിതി','സംരക്ഷണം','എല്ലാവരുടെയും','ഉത്തരവാദിത്തമാണ്.']],['വായന മനുഷ്യന്റെ അറിവ് വികസിപ്പിക്കുന്നു.',['വായന','മനുഷ്യന്റെ','അറിവ്','വികസിപ്പിക്കുന്നു.']]]};
+const malayalamMeaning={
+ 1:[['🍌 ഇത് എന്ത്?',['പഴം','മരം','പൂവ്'],'പഴം','പഴം ഭക്ഷണമാണ്.'],['🐘 ഇത് എന്ത്?',['ആന','പൂച്ച','മീൻ'],'ആന','ആന ഒരു വലിയ മൃഗമാണ്.'],['☀️ എന്താണ് പ്രകാശിക്കുന്നത്?',['സൂര്യൻ','മഴ','കുട'],'സൂര്യൻ','സൂര്യൻ പ്രകാശം നൽകുന്നു.']],
+ 2:[['വലിയ എന്ന വാക്കിന്റെ വിപരീതം?',['ചെറിയ','ഉയർന്ന','നല്ല'],'ചെറിയ','വലിയ × ചെറിയ'],['രാത്രിയുടെ വിപരീതം?',['പകൽ','ഇരുട്ട്','മഴ'],'പകൽ','രാത്രി × പകൽ'],['തണുപ്പ് എന്നതിന്റെ വിപരീതം?',['ചൂട്','മഴ','വെള്ളം'],'ചൂട്','തണുപ്പ് × ചൂട്']],
+ 3:[['മരം എന്ന വാക്കിന്റെ ബഹുവചനം?',['മരങ്ങൾ','മരത്തിൽ','മരത്തിന്'],'മരങ്ങൾ','ഒന്നിലധികം മരങ്ങൾ.'],['സന്തോഷം എന്ന വാക്കിന്റെ വിപരീതം?',['ദുഃഖം','ആനന്ദം','ചിരി'],'ദുഃഖം','സന്തോഷം × ദുഃഖം'],['പുഴ എന്നതിന് സമാനമായ പദം?',['നദി','മല','കടൽ'],'നദി','പുഴ = നദി']],
+ 4:[['മീനു രാവിലെ ഒരു വിത്ത് നട്ടു. ദിവസവും വെള്ളം നൽകി. ഒരു ദിവസം മുള പൊട്ടി. മീനു എന്തു ചെയ്തു?',['വിത്ത് നട്ടു','പൂവ് പറിച്ചു','മരം മുറിച്ചു'],'വിത്ത് നട്ടു','ആദ്യ വാക്യത്തിൽ ഉത്തരം കാണാം.'],['മീനു ചെടിക്ക് ദിവസവും എന്ത് നൽകി?',['വെള്ളം','മണ്ണ് മാത്രം','കല്ല്'],'വെള്ളം','രണ്ടാം വാക്യം വായിക്കൂ.'],['വിത്തിൽ നിന്ന് എന്താണ് ഉണ്ടായത്?',['മുള','പാറ','മഴ'],'മുള','അവസാന വാക്യത്തിൽ ഉത്തരം കാണാം.']],
+ 5:[['അനു കുഴൽ തുറന്നുകിടക്കുന്നത് കണ്ടു. അവൾ അത് അടച്ചു. ഇതിലൂടെ അനു എന്ത് സംരക്ഷിച്ചു?',['ജലം','വൈദ്യുതി','പുസ്തകം'],'ജലം','കുഴൽ അടച്ചതിലൂടെ ജലം പാഴായില്ല.'],['അനുവിന്റെ പ്രവൃത്തി എന്താണ് സൂചിപ്പിക്കുന്നത്?',['ഉത്തരവാദിത്തബോധം','അശ്രദ്ധ','അലസത'],'ഉത്തരവാദിത്തബോധം','അവൾ പ്രശ്നം തിരിച്ചറിഞ്ഞ് പരിഹരിച്ചു.'],['ജലസംരക്ഷണത്തിന് സഹായിക്കുന്ന മറ്റൊരു പ്രവൃത്തി?',['മഴവെള്ളം ശേഖരിക്കൽ','കുഴൽ തുറന്നിടൽ','പുഴയിൽ മാലിന്യം തള്ളൽ'],'മഴവെള്ളം ശേഖരിക്കൽ','മഴവെള്ളം ഭാവിയിലെ ഉപയോഗത്തിനായി സൂക്ഷിക്കാം.']]};
+function malayalamBuild(){order('വാക്കും വാക്യവും','അക്ഷരങ്ങളോ വാക്കുകളോ ശരിയായ ക്രമത്തിൽ അമർത്തി ചേർക്കൂ.',malayalamWords[grade]);}
+function malayalamRead(){quiz('വായിച്ചു കണ്ടെത്താം','ചോദ്യവും ഉത്തരങ്ങളും വായിച്ച് ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കൂ.',malayalamMeaning[grade]);}
 const sets={
 1:[['അക്ഷരമുറ്റം',letter],['Listen & Find',listen],['Shape Factory',shapes],['Pattern Train',patterns]],
 2:[['Clock Master',clock],['Word Factory',words],['Memory Match',memory],['Number Ladder',ladder]],
@@ -90,5 +159,7 @@ const sets={
 4:[['Fraction Lab',fraction],['Kerala Explorer',kerala],['Eco Mission',eco],['English Detective',detective],['Logic Lab',logic]],
 5:[['Circuit Builder',circuit],['Budget Challenge',()=>shop(true)],['Geometry Studio',geometry],['Code Quest',code],['Science Detective',science]]};
 const title=el('p','✨ New Activities Unlocked','dl-unlocked-heading'); title.id='new-activities';tabs.before(title);
+sets[grade].push(['വാക്കും വാക്യവും',malayalamBuild],['വായിച്ചു കണ്ടെത്താം',malayalamRead]);
 sets[grade].forEach(([label,fn])=>{const b=el('button',label,'dl-new-tab');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{tabs.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));if('speechSynthesis' in window)window.speechSynthesis.cancel();fn();};tabs.append(b);});
 })();
+
