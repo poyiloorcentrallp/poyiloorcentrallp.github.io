@@ -376,6 +376,37 @@ body{
 .cm2-top{font-size:10px;letter-spacing:1.5px;color:#9fe5c6}.cm2-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65ffc0;margin-right:6px;animation:cm2pulse 1.4s infinite}.cm2-brand{font-weight:900;font-size:clamp(26px,5vw,40px);letter-spacing:-1.5px;line-height:1.2;margin-top:16px}.cm2-brand span{color:#e8c576;text-shadow:0 0 16px #e8c57666}.cm2-sub{font-size:11px;letter-spacing:4px;color:#b6d6c9;margin:8px}.cm2-soon{display:inline-block;border:1px solid #c9a86188;border-radius:30px;padding:10px 18px;margin-top:12px;color:#f8d88f;font-size:12px;font-weight:bold;letter-spacing:1.5px;background:#e7bd6010}.cm2-foot{font-size:11px;color:#b6d6c9;margin-top:14px}
 @keyframes cm2sweep{0%{left:-70%}55%,100%{left:140%}}@keyframes cm2pulse{50%{opacity:.4;box-shadow:0 0 14px 5px #65ffc066}}@keyframes cm2glow{to{border-color:#91e6bc;box-shadow:inset 0 0 30px #3cf5b32a}}@media(prefers-reduced-motion:reduce){.cm2-launch,.cm2-launch:after,.cm2-dot{animation:none}}
 </style>
+<style>
+
+/* CINEMATIC HOME · isolated, additive styles */
+.admission-cinema{margin-top:clamp(18px,3vw,36px);padding:clamp(14px,2.5vw,32px) 0 clamp(22px,3vw,42px);background:radial-gradient(ellipse at 50% 0%,#263e37,#112c25 72%);color:#fff}
+.cinema-shell{border:1px solid #b796555f;border-radius:clamp(14px,2vw,24px);background:#10251e;box-shadow:0 20px 45px #05150e40;overflow:hidden;position:relative;isolation:isolate}
+.cinema-art{display:block;padding:clamp(5px,.7vw,9px);margin:0;transform:translateY(var(--cinema-drift,0px));position:relative}
+.cinema-art img{width:100%;height:auto;display:block;border-radius:clamp(9px,1.6vw,17px);aspect-ratio:3/1}
+.cinema-actions{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:clamp(14px,2.2vw,28px);background:linear-gradient(100deg,#172d25,#0d211a);border-top:1px solid #c2a56838}
+.cinema-copy{display:grid;gap:2px;min-width:0}
+.cinema-copy strong{font-size:clamp(17px,2.4vw,27px);line-height:1.25;letter-spacing:-.35px}
+.cinema-copy span{font-size:clamp(12px,1.3vw,15px);color:#d5c7a3}
+.cinema-cta{display:inline-flex;justify-content:center;align-items:center;gap:18px;min-height:48px;white-space:nowrap;padding:12px 21px;border-radius:12px;background:#e8c77e;color:#10382e;font-weight:900;text-decoration:none;box-shadow:0 5px 16px #0003;transition:transform .2s,box-shadow .2s,background .2s}
+.cinema-cta span{font-size:21px;line-height:1;transition:transform .2s}
+.cinema-art:active{filter:brightness(.94)}
+.cinema-cta:active{transform:scale(.97)}
+.cinema-art:focus-visible,.cinema-cta:focus-visible{outline:3px solid #ffe8a7;outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){
+ .cinema-cta:hover{background:#f8db99;transform:translateY(-2px);box-shadow:0 9px 20px #0005}
+ .cinema-cta:hover span{transform:translateX(3px)}
+ main .shortcuts a:hover,main .classcard:hover{transform:translateY(-4px);box-shadow:0 12px 30px #10382e22}
+ main .album-folder:hover img{filter:blur(0);transform:scale(1.08)}
+ main .album-folder img{transition:transform .3s,filter .3s}
+}
+@media(max-width:600px){
+ .admission-cinema{padding:13px 0 20px}
+ .cinema-actions{display:grid;gap:12px;padding:14px}
+ .cinema-cta{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cinema-art{transform:none!important}.cinema-cta,.cinema-cta span{transition:none!important}}
+
+</style>
 </head>
 
 <body>
@@ -475,6 +506,22 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
  <a href="#videos">▶ Videos</a>
  <a href="#admission">💬 Enquiry</a>
 </div>
+
+<!-- CINEMATIC ADMISSIONS · 2027–28 -->
+<section class="admission-cinema" aria-label="Admissions open 2027–28">
+ <div class="wrap cinema-shell">
+  <a class="cinema-art" href="admission.html" aria-label="Explore admissions for 2027–28">
+   <img src="Poyiloor_Admissions_2027-28_3D_Web_Banner.webp" width="2172" height="724" alt="2027–28 Admissions Open, Poyiloor Central LP School. A cinematic display of school activities, achievements and celebrations." loading="lazy" decoding="async">
+  </a>
+  <div class="cinema-actions">
+   <div class="cinema-copy">
+    <strong>Begin your child's learning journey.</strong>
+    <span>Admissions 2027–28 · Classes 1–5</span>
+   </div>
+   <a class="cinema-cta" href="admission.html">Explore &amp; Pre-register <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+</section>
 
 <!-- CENTRAL BUDDY AI -->
 
@@ -933,6 +980,49 @@ aria-label="Open Central Buddy AI learning assistant">
 <!-- WEBSITE JAVASCRIPT -->
 
 <script src="campus.js?v=gallery"></script>
+<script>
+
+/* Optional homepage-only motion. The page remains visible without JavaScript. */
+(() => {
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+ if (reduce.matches) return;
+ const artwork = document.querySelector('.cinema-art');
+ const hero = document.querySelector('.admission-cinema');
+ let pending = false;
+ let visible = true;
+ const draw = () => {
+   pending = false;
+   if (!artwork || !hero || !visible || reduce.matches) return;
+   const top = hero.getBoundingClientRect().top;
+   artwork.style.setProperty('--cinema-drift', Math.min(4, Math.max(0, -top * .025)) + 'px');
+ };
+ const queue = () => { if (!pending && visible) { pending = true; requestAnimationFrame(draw); } };
+ if ('IntersectionObserver' in window) {
+   const heroObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) queue(); });
+   heroObserver.observe(hero);
+ }
+ window.addEventListener('scroll', queue, {passive:true});
+ window.addEventListener('resize', queue, {passive:true});
+ if ('IntersectionObserver' in window && Element.prototype.animate) {
+   const selector = 'main .campus-welcome, main .shortcuts a, main .cb-card, main .classcard, main #portal article, main #centenary .split > *, main #about .split > *, main #features article, main .staff-preview, main .folder-tile, main #videos article, main #admission .split > *, main #contact .split > *';
+   const targets = [...document.querySelectorAll(selector)].filter(el => !el.closest('[hidden]'));
+   const reveal = new IntersectionObserver(entries => {
+     entries.forEach(entry => {
+       if (!entry.isIntersecting) return;
+       reveal.unobserve(entry.target);
+       if (reduce.matches || entry.target.matches(':focus-within')) return;
+       const siblings = [...entry.target.parentElement.children];
+       const delay = Math.min(siblings.indexOf(entry.target), 4) * 45;
+       entry.target.animate([{opacity:.72, translate:'0 14px'}, {opacity:1, translate:'0 0'}], {duration:480, delay, easing:'cubic-bezier(.2,.65,.3,1)', fill:'backwards'});
+     });
+   }, {threshold:.12});
+   targets.forEach(el => reveal.observe(el));
+ }
+ reduce.addEventListener?.('change', () => { if (reduce.matches) { artwork?.style.removeProperty('--cinema-drift'); document.getAnimations().forEach(a => { if (a.effect?.target?.closest('main')) a.cancel(); }); } else queue(); });
+ queue();
+})();
+
+</script>
 
 </body>
 </html>
