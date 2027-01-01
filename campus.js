@@ -603,7 +603,15 @@ videoIds.forEach((id, i) => {
 
   };
 
-  a.append(b, title);
+  const direct = document.createElement('a');
+  direct.className = 'school-video-link';
+  direct.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+  direct.target = '_blank';
+  direct.rel = 'noopener noreferrer';
+  direct.textContent = 'Watch on YouTube ↗';
+  direct.setAttribute('aria-label', 'Watch ' + label + ' on YouTube (opens in a new tab)');
+
+  a.append(b, title, direct);
 
   $('videoList').append(a);
 

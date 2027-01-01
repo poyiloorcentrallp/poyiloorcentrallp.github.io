@@ -401,6 +401,40 @@ body{
  #achievements .ach-swipe{display:block;color:#d7c9b2;font-size:11px;text-align:center;margin:8px 0 0}
 }
 @media(prefers-reduced-motion:reduce){#achievements .ach-poster,#achievements .ach-show{transition:none;transform:none!important}}
+
+/* Official school YouTube access */
+.campus-hero .school-youtube-hero{background:#c21823;color:#fff;border:1px solid #ffffff55;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.school-youtube-icon{font-size:12px;line-height:1}
+#videos .school-youtube-hub{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(18px,3vw,30px);border-radius:24px;background:radial-gradient(ellipse at 0 0,#402026 0%,transparent 62%),#171717;color:#fff;border:1px solid #4a3034;box-shadow:0 14px 32px #30171c25;margin-bottom:26px}
+#videos .school-youtube-copy{display:flex;align-items:center;gap:16px;min-width:0}
+#videos .school-youtube-mark{flex:0 0 auto;width:64px;height:48px;display:grid;place-items:center;background:#cf1625;border-radius:14px;color:white;font-size:23px;box-shadow:0 6px 20px #c2182350}
+#videos .school-youtube-copy h3{margin:0 0 3px;color:#fff;font-size:clamp(17px,2.5vw,24px);line-height:1.25}
+#videos .school-youtube-handle{color:#eec4c7;margin:0;overflow-wrap:anywhere;font-size:13px;font-weight:800}
+#videos .school-youtube-description{color:#dfd6d6;font-size:14px;margin:6px 0 0;line-height:1.45}
+#videos .school-youtube-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;flex:0 0 auto}
+#videos .school-youtube-actions a{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:12px;padding:11px 14px;min-height:44px;text-decoration:none;font-weight:850;font-size:14px;transition:transform .18s,background-color .18s}
+#videos .school-youtube-primary{background:#c21823;color:#fff;border:1px solid #f84a57}
+#videos .school-youtube-secondary{color:#fff;background:#ffffff12;border:1px solid #ffffff38}
+#videos .school-youtube-featured-title{margin:0 0 14px;font-size:18px}
+#videos #videoList .school-video-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;color:#a3121c;background:#fff5f5;border:1px solid #f1d3d4;border-radius:10px;text-decoration:none;font-size:13px;font-weight:850;padding:9px 10px;transition:background-color .18s,transform .18s}
+#videos #videoList article h3{margin:12px 0 10px}
+@media(hover:hover) and (pointer:fine){
+ .school-youtube-hero:hover,#videos .school-youtube-primary:hover{background:#a9101c}
+ #videos .school-youtube-secondary:hover{background:#ffffff23}
+ #videos #videoList .school-video-link:hover{background:#ffe4e6}
+}
+#videos .school-youtube-actions a:active,#videos #videoList .school-video-link:active{transform:scale(.97)}
+#videos .school-youtube-hub a:focus-visible{outline:3px solid #ffd58f;outline-offset:3px}
+@media(max-width:960px){#videos .school-youtube-hub{align-items:stretch;flex-direction:column}#videos .school-youtube-actions{justify-content:flex-start;flex:1}}
+@media(max-width:480px){
+ #videos .school-youtube-hub{border-radius:19px;gap:16px}
+ #videos .school-youtube-mark{width:48px;height:38px;font-size:18px;border-radius:11px}
+ #videos .school-youtube-copy{gap:12px;align-items:flex-start}
+ #videos .school-youtube-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #videos .school-youtube-actions .school-youtube-primary{grid-column:1/-1}
+ #videos .school-youtube-actions a{padding:11px 8px}
+}
+@media(prefers-reduced-motion:reduce){#videos .school-youtube-actions a,#videos #videoList .school-video-link{transition:none}}
 </style>
 <style>
 .cm2-launch{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin-top:18px;padding:24px 12px;border:1px solid #3f8b70;border-radius:20px;background:radial-gradient(ellipse at 85% 0%,#245e4b,#071d18 70%);text-align:center;color:#fff;animation:cm2glow 3s infinite alternate;cursor:default}
@@ -645,6 +679,9 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
    <a class="button glass" href="#admission">
     Admissions
    </a>
+   <a class="button school-youtube-hero" href="https://www.youtube.com/@poyiloorcentrallp" target="_blank" rel="noopener noreferrer">
+    <span class="school-youtube-icon" aria-hidden="true">▶</span> YouTube Channel
+   </a>
   </div>
 
   <figure class="campus-photo">
@@ -663,7 +700,7 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
  <a href="staff.html">👥 Our Staff</a>
  <a href="#achievements">🏆 Achievements</a>
  <a href="#gallery">📷 Gallery</a>
- <a href="#videos">▶ Videos</a>
+ <a href="#videos">▶ YouTube &amp; Videos</a>
  <a href="#admission">💬 Enquiry</a>
 </div>
 
@@ -1032,7 +1069,23 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
  <p class="eyebrow">SCHOOL STORIES</p>
 
  <h2>Video gallery</h2>
+ <div class="school-youtube-hub">
+  <div class="school-youtube-copy">
+   <span class="school-youtube-mark" aria-hidden="true"><span>▶</span></span>
+   <div>
+    <h3>Poyiloor Central LP School</h3>
+    <p class="school-youtube-handle">@poyiloorcentrallp · Official YouTube channel</p>
+    <p class="school-youtube-description">Explore school events, classroom activities and new uploads.</p>
+   </div>
+  </div>
+  <div class="school-youtube-actions">
+   <a class="school-youtube-primary" href="https://www.youtube.com/@poyiloorcentrallp/videos" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> All Videos <span aria-hidden="true">↗</span></a>
+   <a class="school-youtube-secondary" href="https://www.youtube.com/@poyiloorcentrallp" target="_blank" rel="noopener noreferrer">Visit Channel <span aria-hidden="true">↗</span></a>
+   <a class="school-youtube-secondary" href="https://www.youtube.com/@poyiloorcentrallp/shorts" target="_blank" rel="noopener noreferrer">Shorts <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
 
+ <h3 class="school-youtube-featured-title">Featured school videos</h3>
  <div class="grid three" id="videoList"></div>
 
 </section>
@@ -1135,6 +1188,7 @@ href="https://poyiloor-cm-kids-progress.delicatedepot4.chatgpt.site/">
  © 2026 Poyiloor Central LP School · Established 1928
 
  <a href="#top">Back to top ↑</a>
+ <a href="https://www.youtube.com/@poyiloorcentrallp" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a>
 
 </footer>
 
@@ -1179,7 +1233,7 @@ aria-label="Open Central Buddy AI learning assistant">
 
 <!-- WEBSITE JAVASCRIPT -->
 
-<script src="campus.js?v=gallery"></script>
+<script src="campus.js?v=youtube-20270101"></script>
 <script>
 
 
